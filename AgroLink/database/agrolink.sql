@@ -20,6 +20,7 @@ CREATE TABLE users (
     role           ENUM('farmer','buyer','logistics','admin') NOT NULL,
     business_name  VARCHAR(120) NULL,
     address        VARCHAR(255) NULL,
+    profile_image  VARCHAR(255) NULL,
     status         ENUM('active','inactive') NOT NULL DEFAULT 'active',
     created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -78,8 +79,25 @@ CREATE TABLE quality_records (
         FOREIGN KEY (verifier_id) REFERENCES users(user_id)
 ) ENGINE=InnoDB;
 
+-- 5a) FARMER PAYOUTS: money AgroLink sends to a farmer
+--     for delivered orders (product value - 5% commission)
+CREATE TABLE farmer_payouts (
+    payout_id    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    farmer_id    INT UNSIGNED NOT NULL,
+    amount       DECIMAL(10,2) NOT NULL,
+    orders_count INT UNSIGNED NOT NULL,
+    method       ENUM('bkash','nagad','bank','cash') NOT NULL,
+    reference    VARCHAR(100) NULL,
+    paid_by      INT UNSIGNED NOT NULL,
+    created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (farmer_id) REFERENCES users(user_id),
+    FOREIGN KEY (paid_by)   REFERENCES users(user_id)
+) ENGINE=InnoDB;
+
 -- 5) ORDERS: one order = one buyer + one farmer
---    total_amount = sum of item subtotals + delivery_fee
+--    total_amount      = sum of item subtotals + delivery_fee
+--    commission_amount = AgroLink's 5% of the item subtotals
+--    payout_id         = set when the farmer has been paid for this order
 CREATE TABLE orders (
     order_id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     buyer_id         INT UNSIGNED NOT NULL,
@@ -87,6 +105,8 @@ CREATE TABLE orders (
     delivery_address VARCHAR(255) NOT NULL,
     contact_phone    VARCHAR(20)  NOT NULL,
     delivery_fee     DECIMAL(10,2) NOT NULL DEFAULT 0,
+    commission_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    payout_id        INT UNSIGNED NULL,
     total_amount     DECIMAL(10,2) NOT NULL,
     order_status     ENUM('pending','accepted','preparing','ready_for_pickup',
                           'picked_up','in_transit','delivered',
@@ -98,6 +118,8 @@ CREATE TABLE orders (
         FOREIGN KEY (buyer_id)  REFERENCES users(user_id),
     CONSTRAINT fk_orders_farmer
         FOREIGN KEY (farmer_id) REFERENCES users(user_id),
+    CONSTRAINT fk_orders_payout
+        FOREIGN KEY (payout_id) REFERENCES farmer_payouts(payout_id),
     CONSTRAINT chk_orders_total CHECK (total_amount >= 0)
 ) ENGINE=InnoDB;
 
@@ -180,6 +202,8 @@ CREATE TABLE reviews (
 -- Additional tables (added after the first version)
 -- 11) FAVORITES: products a buyer has saved
 -- 12) NOTIFICATIONS: short messages for a user, with a link
+-- (13) farmer_payouts is defined above, before orders,
+--      because orders.payout_id refers to it
 -- =====================================================
 
 CREATE TABLE favorites (

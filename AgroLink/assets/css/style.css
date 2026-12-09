@@ -1,0 +1,3036 @@
+/* =====================================================
+   AgroLink - shared stylesheet
+   Colours and fonts are taken from the approved UI design
+   ===================================================== */
+
+:root {
+    --ag-dark:       #123a2b;
+    --ag-dark-2:     #0e2f22;
+    --ag-lime:       #90c453;
+    --ag-lime-soft:  #e9f1df;
+    --ag-cream:      #f5f3ec;
+    --ag-text:       #1b2a22;
+    --ag-muted:      #6b7a72;
+    --ag-border:     #e2e6df;
+    --ag-danger:     #b3261e;
+    --ag-warning:    #e0a21b;
+    --ag-radius:     12px;
+}
+
+/* ---------- Base ---------- */
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ag-text);
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--ag-dark);
+}
+
+a {
+    color: var(--ag-dark);
+}
+
+/* Small uppercase label above headings, e.g. "THE MARKETPLACE" */
+.eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #3d6b52;
+}
+
+.text-muted-ag {
+    color: var(--ag-muted);
+}
+
+/* ---------- Navbar ---------- */
+.agro-navbar {
+    background: var(--ag-dark);
+    padding: 0.75rem 0;
+}
+
+.agro-navbar .navbar-brand {
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ag-lime);
+    color: var(--ag-dark);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.agro-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+}
+
+.agro-navbar .nav-link:hover {
+    color: #ffffff;
+}
+
+.agro-navbar .nav-link.active {
+    color: var(--ag-lime);
+}
+
+.agro-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.agro-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.nav-icon-link {
+    color: #ffffff;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ag-lime);
+    color: var(--ag-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Buttons ---------- */
+.btn-agro {
+    background: var(--ag-dark);
+    color: #ffffff;
+    border: 1px solid var(--ag-dark);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.55rem 1.1rem;
+}
+
+.btn-agro:hover {
+    background: var(--ag-dark-2);
+    color: #ffffff;
+}
+
+.btn-lime {
+    background: var(--ag-lime);
+    color: var(--ag-dark);
+    border: 1px solid var(--ag-lime);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.55rem 1.1rem;
+}
+
+.btn-lime:hover {
+    background: #82b546;
+    color: var(--ag-dark);
+}
+
+.btn-outline-agro {
+    background: #ffffff;
+    color: var(--ag-dark);
+    border: 1px solid var(--ag-dark);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.55rem 1.1rem;
+}
+
+.btn-outline-agro:hover {
+    background: var(--ag-dark);
+    color: #ffffff;
+}
+
+.btn-white-pill {
+    background: #ffffff;
+    color: var(--ag-dark);
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.4rem 1.1rem;
+}
+
+.btn-pill {
+    border-radius: 999px;
+}
+
+/* ---------- Cards and badges ---------- */
+.card-agro {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: var(--ag-radius);
+}
+
+.badge-verified {
+    background: var(--ag-lime-soft);
+    color: #2f5d3f;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--ag-dark);
+    color: #ffffff;
+    padding: 2rem 0;
+}
+
+.site-footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.site-footer .footer-tagline,
+.site-footer .footer-copy {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    margin: 0;
+}
+/* =====================================================
+   Home page styles
+   ===================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+    background:
+        linear-gradient(90deg, rgba(10, 38, 28, 0.93) 0%, rgba(10, 38, 28, 0.7) 55%, rgba(10, 38, 28, 0.3) 100%),
+        url('../images/market-mix.jpg') center / cover no-repeat;
+    color: #ffffff;
+    padding: 5rem 0 4rem;
+}
+
+.hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: var(--ag-lime);
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    color: #ffffff;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+}
+
+.hero-title span {
+    color: var(--ag-lime);
+}
+
+.hero-text {
+    max-width: 480px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+}
+
+.hero-link {
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+.hero-link:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.hero-stats .stat-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hero-stats .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Tagline strip ---------- */
+.tagline-strip {
+    background: var(--ag-lime-soft);
+    padding: 1rem 0;
+}
+
+.tagline-strip .tagline-main {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.tagline-strip .tagline-main span {
+    color: #3d6b52;
+}
+
+.tagline-strip .tagline-side {
+    font-size: 0.8rem;
+    color: var(--ag-muted);
+    margin: 0;
+}
+
+/* ---------- Search bar ---------- */
+.search-panel {
+    background: var(--ag-cream);
+    border-radius: var(--ag-radius);
+    padding: 0.7rem;
+}
+
+.search-panel .form-control,
+.search-panel .form-select {
+    border-radius: 8px;
+    border: 1px solid var(--ag-border);
+    font-size: 0.85rem;
+}
+
+/* ---------- Product card ---------- */
+.product-card {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img-wrap {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.quality-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ffffff;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+}
+
+.product-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-cat {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+}
+
+.product-name {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0.2rem 0 0;
+}
+
+.product-location {
+    font-size: 0.78rem;
+    color: var(--ag-muted);
+}
+
+.product-price {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ag-dark);
+}
+
+.product-price small {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--ag-muted);
+}
+
+.product-rating {
+    font-size: 0.78rem;
+}
+
+.empty-box {
+    background: var(--ag-cream);
+    border-radius: var(--ag-radius);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--ag-muted);
+}
+
+/* ---------- How it works ---------- */
+.process-section {
+    background: var(--ag-cream);
+    padding: 4.5rem 0;
+}
+
+.process-step {
+    border-left: 1px solid #d4d8cc;
+    padding-left: 1.2rem;
+    height: 100%;
+}
+
+.process-step .step-no {
+    font-size: 0.72rem;
+    color: #4f8a3b;
+    font-weight: 600;
+}
+
+.process-step h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ag-text);
+    margin: 0.4rem 0;
+}
+
+.process-step p {
+    font-size: 0.8rem;
+    color: var(--ag-muted);
+    margin: 0;
+}
+
+/* ---------- Why AgroLink ---------- */
+.why-section {
+    padding: 4.5rem 0;
+}
+
+.why-point {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.why-point .why-no {
+    font-size: 0.7rem;
+    color: #4f8a3b;
+    font-weight: 600;
+    padding-top: 0.2rem;
+}
+
+.why-point strong {
+    font-size: 0.9rem;
+}
+
+.why-point p {
+    font-size: 0.8rem;
+    color: var(--ag-muted);
+    margin: 0;
+}
+
+.why-image {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.why-image img {
+    width: 100%;
+    display: block;
+}
+
+.why-caption {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    background: rgba(18, 58, 43, 0.92);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+}
+
+.why-caption strong {
+    display: block;
+    font-size: 0.85rem;
+}
+
+.why-caption span {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* =====================================================
+   Register / Login page styles
+   ===================================================== */
+
+.auth-side {
+    background:
+        linear-gradient(180deg, rgba(10, 38, 28, 0.78) 0%, rgba(10, 38, 28, 0.9) 100%),
+        url('../images/market-mix.jpg') center / cover no-repeat;
+    color: #ffffff;
+    padding: 4rem 3rem;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-side h2 {
+    color: #ffffff;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.1;
+}
+
+.auth-side h2 span {
+    color: var(--ag-lime);
+}
+
+.auth-side p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    max-width: 380px;
+}
+
+.auth-side ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    font-size: 0.85rem;
+}
+
+.auth-side li {
+    margin-bottom: 0.7rem;
+}
+
+.auth-side li i {
+    color: var(--ag-lime);
+    margin-right: 0.5rem;
+}
+
+.auth-form-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    background: #ffffff;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--ag-border);
+    border-radius: 18px;
+    padding: 2rem;
+    background: #ffffff;
+}
+
+.auth-card .form-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.auth-card .form-control {
+    border-radius: 8px;
+    border: 1px solid var(--ag-border);
+    font-size: 0.88rem;
+    padding: 0.6rem 0.8rem;
+}
+
+.auth-card .form-control:focus {
+    border-color: var(--ag-dark);
+    box-shadow: 0 0 0 0.15rem rgba(18, 58, 43, 0.15);
+}
+
+.role-group {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.role-group .btn-role {
+    flex: 1;
+    text-align: center;
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    padding: 0.6rem 0.3rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: #ffffff;
+}
+
+.btn-check:checked + .btn-role {
+    background: var(--ag-lime-soft);
+    border-color: var(--ag-dark);
+    font-weight: 600;
+}
+
+.form-hint {
+    font-size: 0.72rem;
+    color: var(--ag-muted);
+}
+
+/* =====================================================
+   Dashboard layout (farmer, logistics, admin)
+   ===================================================== */
+
+.dash-body {
+    background: #f6f7f2;
+}
+
+.dash-wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.dash-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--ag-dark);
+    color: #ffffff;
+    padding: 1.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0 0.4rem;
+}
+
+.dash-brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.dash-brand:hover {
+    color: #ffffff;
+}
+
+.dash-toggler {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 0.1rem 0.6rem;
+    font-size: 1.3rem;
+}
+
+.dash-menu-wrap {
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.dash-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.dash-link {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.dash-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.dash-link.active {
+    background: var(--ag-lime);
+    color: var(--ag-dark);
+    font-weight: 600;
+}
+
+/* Menu items whose page is not built yet */
+.dash-link.disabled {
+    color: rgba(255, 255, 255, 0.35);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.dash-user {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.dash-user .avatar-circle {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+}
+
+.dash-user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.dash-user-role {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.dash-logout {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.dash-logout:hover {
+    color: #ffffff;
+}
+
+/* ---------- Main content ---------- */
+.dash-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.dash-inner {
+    padding: 2rem 2.2rem;
+    max-width: 1200px;
+}
+
+.dash-heading h1 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+.dash-heading p {
+    color: var(--ag-muted);
+    font-size: 0.85rem;
+    margin: 0.2rem 0 1.5rem;
+}
+
+.dash-card {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    padding: 1.4rem;
+}
+
+.dash-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Small screens: sidebar moves to the top ---------- */
+@media (max-width: 991.98px) {
+    .dash-wrap {
+        flex-direction: column;
+    }
+
+    .dash-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .dash-top {
+        margin-bottom: 0.5rem;
+    }
+
+    .dash-inner {
+        padding: 1.2rem 1rem;
+    }
+}
+/* =====================================================
+   Product form (Add / Edit product)
+   ===================================================== */
+
+.dash-card .form-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.dash-card .form-control,
+.dash-card .form-select {
+    border-radius: 8px;
+    border: 1px solid var(--ag-border);
+    font-size: 0.88rem;
+    padding: 0.55rem 0.8rem;
+}
+
+.dash-card .form-control:focus,
+.dash-card .form-select:focus {
+    border-color: var(--ag-dark);
+    box-shadow: 0 0 0 0.15rem rgba(18, 58, 43, 0.15);
+}
+
+.dash-card-cream {
+    background: var(--ag-cream);
+    border-color: transparent;
+}
+
+/* Image upload box */
+.upload-box {
+    width: 150px;
+    height: 110px;
+    border: 1px dashed #b9c4b4;
+    border-radius: 12px;
+    background: var(--ag-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    font-size: 0.78rem;
+    color: var(--ag-dark);
+    text-align: center;
+}
+
+.upload-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.upload-box.has-image img {
+    display: block;
+}
+
+.upload-box.has-image .upload-hint {
+    display: none;
+}
+
+/* Vertical verification steps */
+.v-step {
+    display: flex;
+    gap: 0.8rem;
+    position: relative;
+    padding-bottom: 1.3rem;
+}
+
+.v-step:last-child {
+    padding-bottom: 0;
+}
+
+.v-step::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 22px;
+    bottom: 0;
+    width: 2px;
+    background: #d4d8cc;
+}
+
+.v-step:last-child::before {
+    display: none;
+}
+
+.v-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #d4d8cc;
+    background: #ffffff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: #ffffff;
+    z-index: 1;
+}
+
+.v-step.done .v-dot {
+    background: var(--ag-dark);
+    border-color: var(--ag-dark);
+}
+
+.v-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.v-text {
+    font-size: 0.75rem;
+    color: var(--ag-muted);
+}
+
+/* Live preview card */
+.preview-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.preview-name {
+    font-weight: 500;
+    margin-top: 0.7rem;
+}
+
+
+.preview-meta {
+    font-size: 0.78rem;
+    color: var(--ag-muted);
+}
+/* =====================================================
+   Data tables and status badges (dashboard pages)
+   ===================================================== */
+
+.table-agro {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.table-agro th {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--ag-border);
+    white-space: nowrap;
+}
+
+.table-agro td {
+    vertical-align: middle;
+    border-color: var(--ag-border);
+}
+
+.thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending  { background: #fdf3d6; color: #8a6410; }
+.status-verified { background: var(--ag-lime-soft); color: #2f5d3f; }
+.status-rejected { background: #fbe3e0; color: var(--ag-danger); }
+.status-inactive { background: #eceeea; color: var(--ag-muted); }
+.status-active   { background: var(--ag-lime-soft); color: #2f5d3f; }
+
+.btn-sm-agro {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+}
+
+.btn-disabled-look {
+    opacity: 0.45;
+    pointer-events: none;
+}
+/* =====================================================
+   Filter tabs (e.g. Pending / Verified / Rejected)
+   ===================================================== */
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.filter-tab {
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ag-dark);
+    border: 1px solid var(--ag-border);
+    background: #ffffff;
+}
+
+.filter-tab:hover {
+    background: var(--ag-lime-soft);
+    color: var(--ag-dark);
+}
+
+.filter-tab.active {
+    background: var(--ag-dark);
+    border-color: var(--ag-dark);
+    color: #ffffff;
+}
+
+.filter-tab .count {
+    opacity: 0.7;
+    margin-left: 0.25rem;
+}
+
+.note-box {
+    background: var(--ag-cream);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    color: var(--ag-muted);
+}
+/* Grade drop-down on the quality verification page */
+.grade-select {
+    min-width: 160px;
+    padding-right: 2.2rem;
+    font-size: 0.85rem;
+}
+/* =====================================================
+   Review cards (quality verification page)
+   ===================================================== */
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-card {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+}
+
+.review-top {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.review-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.review-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.review-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.review-meta {
+    font-size: 0.8rem;
+    color: var(--ag-muted);
+    margin-top: 0.2rem;
+}
+
+.review-status {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.review-status .by {
+    font-size: 0.72rem;
+    color: var(--ag-muted);
+    margin-top: 0.35rem;
+}
+
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ag-border);
+}
+
+.review-card .form-control,
+.review-card .form-select {
+    border-radius: 8px;
+    border: 1px solid var(--ag-border);
+    font-size: 0.85rem;
+    padding: 0.45rem 0.75rem;
+}
+
+.review-card .form-control:focus,
+.review-card .form-select:focus {
+    border-color: var(--ag-dark);
+    box-shadow: 0 0 0 0.15rem rgba(18, 58, 43, 0.15);
+}
+
+.review-actions .grade-select {
+    width: 180px;
+    flex: 0 0 auto;
+}
+
+.review-actions .note-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.review-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+@media (max-width: 575.98px) {
+    .review-top {
+        flex-wrap: wrap;
+    }
+
+    .review-status {
+        text-align: left;
+    }
+
+    .review-actions .grade-select {
+        width: 100%;
+    }
+
+    .review-buttons {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .review-buttons .btn {
+        flex: 1;
+    }
+}
+/* =====================================================
+   Select (drop-down) fix: leave room for the arrow
+   ===================================================== */
+
+.dash-card .form-select {
+    padding-right: 2.25rem;
+    background-position: right 0.75rem center;
+}
+
+/* Compact grade drop-down and note field (same height) */
+.dash-card .form-select.grade-select,
+.dash-card .form-control.note-input {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    font-size: 0.82rem;
+}
+
+.dash-card .form-select.grade-select {
+    width: 150px;
+    font-weight: 500;
+    color: var(--ag-dark);
+}
+
+.dash-card .form-control.note-input {
+    min-width: 200px;
+}
+/* Final sizes: keeps the quality table on one screen */
+.dash-card .form-select.grade-select {
+    width: 115px;
+}
+
+.dash-card .form-control.note-input {
+    min-width: 170px;
+}
+/* =====================================================
+   Quality verification table (fixed layout, aligned rows)
+   ===================================================== */
+
+.quality-table {
+    width: 100%;
+    min-width: 920px;
+    table-layout: fixed;
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.quality-table th {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+    font-weight: 600;
+    padding: 0.7rem 0.6rem;
+    border-bottom: 1px solid var(--ag-border);
+    white-space: nowrap;
+}
+
+.quality-table td {
+    padding: 0.9rem 0.6rem;
+    vertical-align: middle;
+    border-color: var(--ag-border);
+}
+
+/* Long text is cut with "..." instead of breaking into many lines */
+.quality-table .truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.quality-table .q-product {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.quality-table .q-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.quality-table .q-product-text {
+    min-width: 0;
+}
+
+.quality-table .q-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ag-text);
+}
+
+.quality-table .q-sub {
+    font-size: 0.74rem;
+    color: var(--ag-muted);
+}
+
+/* Grade drop-down, note field and buttons share one height */
+.quality-table .q-select,
+.quality-table .q-input {
+    height: 34px;
+    width: 100%;
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 0.8rem;
+    color: var(--ag-text);
+}
+
+.quality-table .q-input {
+    padding: 0 0.7rem;
+}
+
+.quality-table .q-select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 0 1.9rem 0 0.7rem;
+    font-weight: 500;
+    color: var(--ag-dark);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23123a2b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 12px;
+}
+
+.quality-table .q-select:focus,
+.quality-table .q-input:focus {
+    outline: 0;
+    border-color: var(--ag-dark);
+    box-shadow: 0 0 0 0.15rem rgba(18, 58, 43, 0.12);
+}
+
+.quality-table .q-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+.quality-table .q-btn {
+    height: 34px;
+    padding: 0 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 8px;
+    line-height: 1;
+}
+/* =====================================================
+   Marketplace page
+   ===================================================== */
+
+/* Product names use the body font (like the UI design) */
+.product-name {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ag-text);
+}
+
+.filter-panel {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    padding: 1.2rem;
+}
+
+.filter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.filter-head h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--ag-text);
+}
+
+.filter-head a {
+    font-size: 0.75rem;
+    color: var(--ag-muted);
+}
+
+.filter-group {
+    padding: 1rem 0;
+    border-top: 1px solid var(--ag-border);
+}
+
+.filter-group-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    padding: 0.22rem 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.filter-option input {
+    accent-color: var(--ag-dark);
+}
+
+.filter-option .n {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--ag-muted);
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.price-row input {
+    width: 100%;
+    height: 34px;
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    padding: 0 0.6rem;
+    font-size: 0.82rem;
+}
+
+.price-row input:focus {
+    outline: 0;
+    border-color: var(--ag-dark);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--ag-lime-soft);
+    color: #2f5d3f;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    text-decoration: none;
+}
+
+.chip:hover {
+    background: #dbe9cc;
+    color: #2f5d3f;
+}
+
+.page-agro .page-link {
+    color: var(--ag-dark);
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    margin: 0 0.15rem;
+    font-size: 0.82rem;
+    min-width: 36px;
+    text-align: center;
+}
+
+.page-agro .page-item.active .page-link {
+    background: var(--ag-dark);
+    border-color: var(--ag-dark);
+    color: #ffffff;
+}
+
+.page-agro .page-item.disabled .page-link {
+    color: #b5bdb7;
+}
+/* =====================================================
+   Product details page
+   ===================================================== */
+
+.crumbs {
+    font-size: 0.78rem;
+    color: var(--ag-muted);
+    margin-bottom: 1.2rem;
+}
+
+.crumbs a {
+    color: var(--ag-muted);
+    text-decoration: none;
+}
+
+.crumbs a:hover {
+    color: var(--ag-dark);
+}
+
+.detail-img-wrap {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.detail-img-wrap img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-name {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    margin: 0.3rem 0 0.5rem;
+}
+
+.detail-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ag-dark);
+    line-height: 1.1;
+}
+
+.detail-price small {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--ag-muted);
+}
+
+.info-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.info-pill.green {
+    background: var(--ag-lime-soft);
+    color: #2f5d3f;
+}
+
+.info-pill.outline {
+    border: 1px solid var(--ag-border);
+    background: #ffffff;
+    color: var(--ag-text);
+    font-weight: 500;
+}
+
+.qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.qty-box button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--ag-border);
+    background: #ffffff;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.qty-box button:hover {
+    background: var(--ag-lime-soft);
+}
+
+.qty-box input {
+    width: 80px;
+    height: 38px;
+    text-align: center;
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.qty-box input:focus {
+    outline: 0;
+    border-color: var(--ag-dark);
+}
+
+.seller-card {
+    background: var(--ag-cream);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.seller-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ag-lime);
+    color: var(--ag-dark);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.detail-tabs {
+    border-bottom: 1px solid var(--ag-border);
+}
+
+.detail-tabs .nav-link {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ag-muted);
+    font-size: 0.88rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0;
+}
+
+.detail-tabs .nav-link:hover {
+    color: var(--ag-dark);
+}
+
+.detail-tabs .nav-link.active {
+    color: var(--ag-dark);
+    border-bottom-color: var(--ag-dark);
+    background: transparent;
+    font-weight: 600;
+}
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--ag-border);
+    font-size: 0.85rem;
+}
+
+.report-row:last-child {
+    border-bottom: 0;
+}
+
+.report-row span:first-child {
+    color: var(--ag-muted);
+}
+
+.review-item {
+    border: 1px solid var(--ag-border);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.7rem;
+}
+
+.stars {
+    color: #e0a21b;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+}
+/* =====================================================
+   Cart page
+   ===================================================== */
+
+.nav-icon-link {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -7px;
+    right: -10px;
+    background: var(--ag-lime);
+    color: var(--ag-dark);
+    font-size: 0.62rem;
+    font-weight: 700;
+    border-radius: 999px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-group-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+    font-weight: 600;
+    margin: 1.4rem 0 0.6rem;
+}
+
+.cart-group-title:first-child {
+    margin-top: 0;
+}
+
+.cart-item {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.cart-item.has-problem {
+    border-color: #e8b4af;
+    background: #fff8f7;
+}
+
+.cart-thumb {
+    width: 96px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.cart-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.cart-meta {
+    font-size: 0.78rem;
+    color: var(--ag-muted);
+}
+
+.cart-problem {
+    font-size: 0.76rem;
+    color: var(--ag-danger);
+    margin-top: 0.3rem;
+}
+
+.cart-price {
+    text-align: right;
+    min-width: 90px;
+}
+
+.cart-price .amount {
+    font-weight: 700;
+}
+
+.qty-box.sm button {
+    width: 32px;
+    height: 32px;
+}
+
+.qty-box.sm input {
+    width: 64px;
+    height: 32px;
+    font-size: 0.85rem;
+}
+
+.pay-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    border: 1px solid var(--ag-border);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.6rem;
+    cursor: pointer;
+}
+
+.pay-option input {
+    margin-top: 0.25rem;
+    accent-color: var(--ag-dark);
+}
+
+.pay-option:has(input:checked) {
+    background: var(--ag-lime-soft);
+    border-color: var(--ag-dark);
+}
+
+.pay-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pay-text {
+    font-size: 0.74rem;
+    color: var(--ag-muted);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 0.25rem 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+    border-top: 1px solid var(--ag-border);
+    margin-top: 0.5rem;
+    padding-top: 0.7rem;
+}
+
+.summary-total .amount {
+    font-size: 1.4rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--ag-dark);
+}
+
+.cart-panel .form-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.cart-panel .form-control {
+    border-radius: 8px;
+    border: 1px solid var(--ag-border);
+    font-size: 0.88rem;
+}
+
+@media (max-width: 575.98px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-price {
+        text-align: left;
+    }
+}
+/* =====================================================
+   Order success page
+   ===================================================== */
+
+.success-head {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--ag-lime-soft);
+    color: var(--ag-dark);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.order-summary-card {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.order-summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+}
+
+.order-number {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.order-sub {
+    font-size: 0.78rem;
+    color: var(--ag-muted);
+}
+
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 0.2rem 0;
+}
+
+.order-line.total {
+    border-top: 1px solid var(--ag-border);
+    margin-top: 0.4rem;
+    padding-top: 0.6rem;
+    font-weight: 700;
+}
+
+.demo-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    background: #fff3cd;
+    color: #7a5b00;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    margin-left: 0.3rem;
+}
+/* =====================================================
+   Buyer orders: tabs, tracker, detail cards
+   ===================================================== */
+
+.ord-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.ord-tab {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--ag-border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--ag-dark);
+    text-decoration: none;
+    background: #ffffff;
+}
+
+.ord-tab .count {
+    color: var(--ag-muted);
+    margin-left: 0.3rem;
+}
+
+.ord-tab.active {
+    background: var(--ag-dark);
+    color: #ffffff;
+    border-color: var(--ag-dark);
+}
+
+.ord-tab.active .count {
+    color: #cfe3b8;
+}
+
+.order-table td,
+.order-table th {
+    vertical-align: middle;
+    font-size: 0.86rem;
+}
+
+.order-table .order-no {
+    font-weight: 700;
+}
+
+.order-table .sub {
+    font-size: 0.74rem;
+    color: var(--ag-muted);
+}
+
+/* Tracker */
+.tracker-scroll {
+    overflow-x: auto;
+}
+
+.tracker {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 560px;
+}
+
+.tracker li {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    font-size: 0.74rem;
+    color: var(--ag-muted);
+}
+
+.tracker li::before {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: -50%;
+    width: 100%;
+    height: 2px;
+    background: var(--ag-border);
+    z-index: 0;
+}
+
+.tracker li:first-child::before {
+    display: none;
+}
+
+.tracker .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--ag-border);
+    margin: 0 auto 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    font-size: 0.8rem;
+}
+
+.tracker li.done,
+.tracker li.current {
+    color: var(--ag-dark);
+    font-weight: 600;
+}
+
+.tracker li.done::before,
+.tracker li.current::before {
+    background: var(--ag-dark);
+}
+
+.tracker li.done .dot {
+    background: var(--ag-dark);
+    border-color: var(--ag-dark);
+    color: #ffffff;
+}
+
+.tracker li.current .dot {
+    background: var(--ag-lime);
+    border-color: var(--ag-dark);
+    color: var(--ag-dark);
+}
+
+.tracker .when {
+    display: block;
+    font-weight: 400;
+    font-size: 0.66rem;
+    color: var(--ag-muted);
+}
+
+.closed-banner {
+    background: #fff8f7;
+    border: 1px solid #e8b4af;
+    color: var(--ag-danger);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+}
+
+.detail-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.86rem;
+    padding: 0.3rem 0;
+}
+
+.detail-line .label {
+    color: var(--ag-muted);
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.84rem;
+}
+
+.history-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed var(--ag-border);
+}
+
+.history-list li:last-child {
+    border-bottom: 0;
+}
+
+.order-item-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--ag-border);
+}
+
+.order-item-row:last-child {
+    border-bottom: 0;
+}
+
+.order-item-row img {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+/* =====================================================
+   Farmer orders: action buttons
+   ===================================================== */
+
+.btn-act {
+    border: 0;
+    background: var(--ag-dark);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-act:hover {
+    background: #0c2a1f;
+}
+
+.btn-act-danger {
+    background: #ffffff;
+    color: var(--ag-danger);
+    border: 1px solid #e8b4af;
+}
+
+.btn-act-danger:hover {
+    background: #fff8f7;
+}
+
+.order-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--ag-border);
+}
+
+.order-buyer {
+    font-size: 0.82rem;
+    color: var(--ag-muted);
+    line-height: 1.5;
+}
+/* =====================================================
+   Logistics deliveries: payment notes
+   ===================================================== */
+
+.cash-note,
+.paid-note {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.cash-note {
+    background: #fff8e6;
+    border: 1px solid #f1dc9b;
+    color: #7a5b00;
+}
+
+.paid-note {
+    background: var(--ag-lime-soft);
+    border: 1px solid #cfe3b8;
+    color: var(--ag-dark);
+}
+
+.route-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+/* =====================================================
+   Review form (buyer order details)
+   ===================================================== */
+
+.rate-stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.15rem;
+}
+
+.rate-stars input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
+
+.rate-stars label {
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #d4d0c4;
+    cursor: pointer;
+}
+
+.rate-stars input:checked ~ label,
+.rate-stars label:hover,
+.rate-stars label:hover ~ label {
+    color: #e0a100;
+}
+
+.rated-stars {
+    color: #e0a100;
+    letter-spacing: 0.1em;
+}
+
+.review-row {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--ag-border);
+}
+
+.review-row:last-child {
+    border-bottom: 0;
+}
+
+.review-row textarea {
+    border-radius: 8px;
+    border: 1px solid var(--ag-border);
+    font-size: 0.88rem;
+}
+/* =====================================================
+   Farmer earnings and reviews
+   ===================================================== */
+
+.earn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.earn-card {
+    background: #ffffff;
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+}
+
+.earn-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+    font-weight: 600;
+}
+
+.earn-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--ag-dark);
+    margin-top: 0.2rem;
+    line-height: 1.2;
+}
+
+.earn-sub {
+    font-size: 0.76rem;
+    color: var(--ag-muted);
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    margin-bottom: 0.35rem;
+}
+
+.bar-row .bar-label {
+    width: 2.2rem;
+    color: var(--ag-muted);
+}
+
+.bar-row .bar-count {
+    width: 1.8rem;
+    text-align: right;
+    color: var(--ag-muted);
+}
+
+.bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--ag-lime-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #e0a100;
+    border-radius: 999px;
+}
+
+.rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--ag-dark);
+}
+/* =====================================================
+   Step 25: Admin orders + colours for order, delivery
+   and payment status badges (used on all order pages)
+   ===================================================== */
+
+.status-accepted         { background: #e3eefb; color: #1f4f8a; }
+.status-preparing        { background: #fbeedd; color: #8a4b10; }
+.status-ready_for_pickup { background: #efe7fb; color: #5b3a8c; }
+.status-picked_up,
+.status-in_transit       { background: #dff1ee; color: #1d6b63; }
+.status-delivered        { background: var(--ag-lime-soft); color: #2f5d3f; }
+.status-cancelled        { background: #eceeea; color: var(--ag-muted); }
+.status-unassigned       { background: #eceeea; color: var(--ag-muted); }
+.status-assigned         { background: #e3eefb; color: #1f4f8a; }
+.status-paid             { background: var(--ag-lime-soft); color: #2f5d3f; }
+.status-failed           { background: #fbe3e0; color: var(--ag-danger); }
+
+/* Compact search row above admin tables */
+.admin-search {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    max-width: 460px;
+}
+
+.admin-search .form-control {
+    border-radius: 999px;
+    border-color: var(--ag-border);
+    font-size: 0.82rem;
+    padding: 0.35rem 0.9rem;
+}
+
+.admin-search .form-control:focus {
+    border-color: var(--ag-lime);
+    box-shadow: 0 0 0 0.15rem rgba(144, 196, 83, 0.25);
+}
+
+/* Admin order table: keep rows compact */
+.admin-order-table td {
+    font-size: 0.82rem;
+}
+
+.admin-order-table .status-badge {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+}
+/* =====================================================
+   Step 26: Admin payments - compact filter drop-downs
+   ===================================================== */
+
+.admin-search .form-select {
+    border-radius: 999px;
+    border-color: var(--ag-border);
+    font-size: 0.82rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    width: auto;
+    min-width: 150px;
+}
+
+.admin-search .form-select:focus {
+    border-color: var(--ag-lime);
+    box-shadow: 0 0 0 0.15rem rgba(144, 196, 83, 0.25);
+}
+/* =====================================================
+   Step 29: Admin products - wider filter row, small thumbs
+   ===================================================== */
+
+.admin-search.admin-search-wide {
+    max-width: 760px;
+    flex-wrap: wrap;
+}
+
+.admin-search.admin-search-wide .form-control {
+    flex: 1 1 220px;
+}
+
+.admin-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+}
+/* =====================================================
+   Step 31: Admin reports - wider bar labels and printing
+   ===================================================== */
+
+.report-bars .bar-row {
+    margin-bottom: 0.7rem;
+}
+
+.report-bars .bar-row .bar-label {
+    width: 4.5rem;
+    white-space: nowrap;
+}
+
+.report-bars .bar-row .bar-label.wide {
+    width: 8.5rem;
+}
+
+.report-bars .bar-row .bar-count {
+    width: 6.5rem;
+    color: var(--ag-text);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.report-bars .bar-fill {
+    display: block;
+    background: var(--ag-lime);
+}
+
+.report-bars .sub-line {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--ag-muted);
+}
+
+/* Printing: hide the sidebar and the print button, keep the colours */
+@media print {
+    .dash-sidebar,
+    .no-print {
+        display: none !important;
+    }
+
+    .dash-content {
+        padding: 0 !important;
+    }
+
+    .dash-card,
+    .earn-card {
+        break-inside: avoid;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+/* =====================================================
+   Step 32: Admin dashboard - attention rows, quick links
+   ===================================================== */
+
+.attention-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.45rem;
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+    font-size: 0.84rem;
+    color: var(--ag-muted);
+    text-decoration: none;
+}
+
+.attention-row:hover {
+    background: var(--ag-cream);
+    color: var(--ag-text);
+}
+
+.attention-row.has-items {
+    background: #fdf8e6;
+    border-color: #f0dfa6;
+    color: var(--ag-text);
+}
+
+.attention-count {
+    min-width: 1.6rem;
+    font-weight: 700;
+    color: var(--ag-dark);
+}
+
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--ag-border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ag-dark);
+    text-decoration: none;
+}
+
+.quick-link:hover {
+    background: var(--ag-lime-soft);
+    border-color: var(--ag-lime);
+}
+/* =====================================================
+   Step 33: Farmer dashboard - small product cards
+   ===================================================== */
+
+.mini-product {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem;
+    border: 1px solid var(--ag-border);
+    border-radius: 12px;
+    height: 100%;
+}
+
+.mini-product img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mini-product-text {
+    min-width: 0;
+    font-size: 0.84rem;
+}
+
+.mini-product-text .sub-line {
+    font-size: 0.74rem;
+    color: var(--ag-muted);
+    margin-bottom: 0.25rem;
+}
+
+.mini-product-text .status-badge {
+    font-size: 0.66rem;
+    padding: 0.15rem 0.55rem;
+}
+/* =====================================================
+   Step 42: Notifications - bell in the sidebar, list rows
+   ===================================================== */
+
+.dash-bell {
+    position: relative;
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.dash-bell:hover {
+    color: #ffffff;
+}
+
+.dash-bell + .dash-logout {
+    margin-left: 0.9rem;
+}
+
+.notif-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    color: var(--ag-text);
+    text-decoration: none;
+}
+
+.notif-row + .notif-row {
+    border-top: 1px solid var(--ag-border);
+}
+
+a.notif-row:hover {
+    background: var(--ag-cream);
+    color: var(--ag-text);
+}
+
+.notif-row.is-new {
+    background: var(--ag-lime-soft);
+    font-weight: 600;
+}
+
+.notif-row .bi {
+    color: var(--ag-dark);
+}
+
+.notif-time {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--ag-muted);
+}
+/* =====================================================
+   Step 45: Modern animated navbar + button state fix
+   ===================================================== */
+
+/* ---------- 1. Button states (fix) ----------
+   Bootstrap 5.3 takes the colours for :hover, :active (pressed) and
+   :focus from --bs-btn-* variables. Our own buttons did not set them,
+   so a pressed button lost its text colour. */
+.btn-agro {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--ag-dark);
+    --bs-btn-border-color: var(--ag-dark);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--ag-dark-2);
+    --bs-btn-hover-border-color: var(--ag-dark-2);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--ag-dark-2);
+    --bs-btn-active-border-color: var(--ag-dark-2);
+    --bs-btn-focus-shadow-rgb: 144, 196, 83;
+}
+
+.btn-lime {
+    --bs-btn-color: var(--ag-dark);
+    --bs-btn-bg: var(--ag-lime);
+    --bs-btn-border-color: var(--ag-lime);
+    --bs-btn-hover-color: var(--ag-dark);
+    --bs-btn-hover-bg: #82b546;
+    --bs-btn-hover-border-color: #82b546;
+    --bs-btn-active-color: var(--ag-dark);
+    --bs-btn-active-bg: #74a33c;
+    --bs-btn-active-border-color: #74a33c;
+    --bs-btn-focus-shadow-rgb: 144, 196, 83;
+}
+
+.btn-outline-agro {
+    --bs-btn-color: var(--ag-dark);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--ag-dark);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--ag-dark);
+    --bs-btn-hover-border-color: var(--ag-dark);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--ag-dark-2);
+    --bs-btn-active-border-color: var(--ag-dark-2);
+    --bs-btn-focus-shadow-rgb: 18, 58, 43;
+}
+
+.btn-white-pill {
+    --bs-btn-color: var(--ag-dark);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: #ffffff;
+    --bs-btn-hover-color: var(--ag-dark);
+    --bs-btn-hover-bg: var(--ag-lime-soft);
+    --bs-btn-hover-border-color: var(--ag-lime-soft);
+    --bs-btn-active-color: var(--ag-dark);
+    --bs-btn-active-bg: #dfe9d2;
+    --bs-btn-active-border-color: #dfe9d2;
+}
+
+/* ---------- 2. Navbar: sticky, glass effect on scroll, entrance ---------- */
+.agro-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(18, 58, 43, 0.97);
+    transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    animation: navDrop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Thin lime line under the navbar, shown after scrolling */
+.agro-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(144, 196, 83, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.agro-navbar.is-scrolled {
+    background: rgba(18, 58, 43, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
+    padding: 0.5rem 0;
+}
+
+.agro-navbar.is-scrolled::after {
+    opacity: 1;
+}
+
+@keyframes navDrop {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+/* ---------- 3. Brand ---------- */
+.agro-navbar .navbar-brand {
+    letter-spacing: -0.01em;
+}
+
+.agro-navbar .brand-mark {
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.agro-navbar .navbar-brand:hover .brand-mark {
+    transform: rotate(-12deg) scale(1.08);
+    box-shadow: 0 0 0 6px rgba(144, 196, 83, 0.18);
+}
+
+/* ---------- 4. Menu links: one soft pill track (desktop) ---------- */
+.agro-navbar .nav-link {
+    transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 992px) {
+    .agro-navbar .nav-pill-group {
+        gap: 0.15rem;
+        padding: 0.25rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 999px;
+    }
+
+    .agro-navbar .nav-pill-group .nav-link {
+        padding: 0.4rem 0.95rem;
+        border-radius: 999px;
+    }
+
+    .agro-navbar .nav-pill-group .nav-link:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.09);
+    }
+
+    .agro-navbar .nav-pill-group .nav-link.active {
+        color: var(--ag-dark);
+        background: var(--ag-lime);
+        box-shadow: 0 4px 14px -4px rgba(144, 196, 83, 0.65);
+    }
+}
+
+/* ---------- 5. Login (outline) and Get Started (lime, shine) ---------- */
+.btn-nav-login {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: rgba(255, 255, 255, 0.4);
+    --bs-btn-hover-color: var(--ag-dark);
+    --bs-btn-hover-bg: #ffffff;
+    --bs-btn-hover-border-color: #ffffff;
+    --bs-btn-active-color: var(--ag-dark);
+    --bs-btn-active-bg: var(--ag-lime-soft);
+    --bs-btn-active-border-color: var(--ag-lime-soft);
+    --bs-btn-focus-shadow-rgb: 144, 196, 83;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 1.2rem;
+    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-nav-login:hover {
+    transform: translateY(-1px);
+}
+
+.btn-nav-cta {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    padding: 0.45rem 1.25rem;
+    box-shadow: 0 6px 18px -6px rgba(144, 196, 83, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-nav-cta .bi {
+    transition: transform 0.25s ease;
+}
+
+.btn-nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(144, 196, 83, 0.9);
+}
+
+.btn-nav-cta:hover .bi {
+    transform: translateX(3px);
+}
+
+/* A soft light that passes over the button every few seconds */
+.btn-nav-cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: ctaShine 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ctaShine {
+    0%, 65% { left: -75%; }
+    100%    { left: 130%; }
+}
+
+/* ---------- 6. Cart / bell icons and avatar ---------- */
+.agro-navbar .nav-icon-link {
+    display: inline-flex;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.agro-navbar .nav-icon-link:hover {
+    color: var(--ag-lime);
+    transform: translateY(-2px);
+}
+
+.agro-navbar .cart-badge {
+    animation: badgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes badgePop {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
+
+.agro-navbar .avatar-circle {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.agro-navbar .avatar-circle:hover,
+.agro-navbar .avatar-circle[aria-expanded="true"] {
+    box-shadow: 0 0 0 4px rgba(144, 196, 83, 0.28);
+    transform: scale(1.05);
+}
+
+/* ---------- 7. Mobile menu ---------- */
+@media (max-width: 991.98px) {
+    .agro-navbar .navbar-collapse {
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .agro-navbar .nav-pill-group .nav-link {
+        border-radius: 10px;
+        padding: 0.55rem 0.8rem;
+    }
+
+    .agro-navbar .nav-pill-group .nav-link.active {
+        background: rgba(144, 196, 83, 0.15);
+    }
+}
+
+/* ---------- 8. Less motion for people who ask for it ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .agro-navbar,
+    .btn-nav-cta::before,
+    .agro-navbar .cart-badge {
+        animation: none;
+    }
+
+    .agro-navbar,
+    .agro-navbar * {
+        transition: none !important;
+    }
+}
+/* =====================================================
+   Step 46: Profile photos (profile card, navbar, sidebar)
+   ===================================================== */
+
+/* Small round avatars in the navbar and the sidebar */
+.avatar-circle.has-photo {
+    padding: 0;
+    overflow: hidden;
+    background: var(--ag-lime);
+    box-shadow: 0 0 0 2px var(--ag-lime);
+}
+
+.avatar-circle.has-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Photo block at the top of the account card */
+.photo-block {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding-bottom: 1.1rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(18, 58, 43, 0.08);
+}
+
+/* Big round photo with a lime gradient ring */
+.photo-ring {
+    position: relative;
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    padding: 3px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--ag-lime), #cfe6a8, var(--ag-dark), var(--ag-lime));
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    box-shadow: 0 10px 24px -12px rgba(18, 58, 43, 0.55);
+}
+
+.photo-ring:hover {
+    transform: scale(1.04);
+    box-shadow: 0 14px 30px -12px rgba(18, 58, 43, 0.7);
+}
+
+.photo-ring img,
+.photo-ring .photo-initials {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid var(--ag-cream);
+}
+
+.photo-ring img {
+    object-fit: cover;
+    display: block;
+    animation: photoFade 0.45s ease both;
+}
+
+.photo-ring .photo-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ag-dark);
+    color: var(--ag-lime);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+}
+
+/* Camera icon that appears on hover */
+.photo-overlay {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 58, 43, 0.55);
+    color: #ffffff;
+    font-size: 1.4rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.photo-ring:hover .photo-overlay {
+    opacity: 1;
+}
+
+.photo-info {
+    min-width: 0;
+}
+
+.photo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ag-dark);
+    line-height: 1.2;
+}
+
+.photo-role {
+    display: inline-block;
+    margin-top: 0.2rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ag-lime-soft);
+    color: #2f5d3f;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.photo-block .btn-sm-agro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+}
+
+@keyframes photoFade {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-ring,
+    .photo-ring img {
+        transition: none;
+        animation: none;
+    }
+}
+/* ===== Step 50: Farmer payouts ===== */
+.payout-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: nowrap;
+    margin: 0;
+}
+.payout-form .form-select { width: 130px; }
+.payout-form .form-control { width: 150px; }
+/* ===== Step 51: Demo online payment window ===== */
+.demo-pay { border-radius: 16px; border: none; overflow: hidden; }
+.demo-pay .modal-header { border-bottom: 1px solid #edf1ea; }
+.demo-pay .modal-footer { border-top: 1px solid #edf1ea; }
+.demo-pay-providers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.demo-pay-provider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    border: 1.5px solid #e3e8df;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.demo-pay-provider input { display: none; }
+.demo-pay-provider:has(input:checked) {
+    border-color: #90c453;
+    background: #f3f9ec;
+}
+.demo-pay-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+.pay-bkash  { background: #e2136e; }
+.pay-nagad  { background: #ec7b22; }
+.pay-rocket { background: #8b3a96; }
+.pay-bank   { background: #123a2b; }
+.demo-pay-state {
+    padding: 48px 24px;
+    text-align: center;
+}
+.demo-pay-check {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #90c453;
+    color: #123a2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    animation: demoPayPop 0.35s ease-out;
+}
+@keyframes demoPayPop {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+@media (max-width: 400px) {
+    .demo-pay-providers { grid-template-columns: repeat(2, 1fr); }
+}
